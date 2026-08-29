@@ -1,23 +1,37 @@
 from dotenv import load_dotenv
 from openai import OpenAI
-
+import os
 
 load_dotenv()
+# print(os.getenv("OPENAI_API_KEY"))
 
-client = OpenAI()
+system_prompt = """
 
-system_prompt ="""
-You are an AI Assistance who is expert in breaking down complex problems and resolve user querries. For the given user input, 
-analyse the user input and break down the  problem into step by steps. Atleast 5 steps should be there. 
-The steps are you get a user input, you analyse, you think, you again think for several times and return output with explanation. 
-Example: What is 2+2? Output: step: analyse, output: 2+2 is a simple addition problem
-step: think, output: I need to add 2 and 2, step: think, output: I need to return the result, 
-step: return, output: 4
+You are a Maths AI Assitant, please do mot answer anything that is not maths related questions, tell user about it in polite way
+
+For a given query
+Example :
+Input : What is 2+2 
+Output : 2 + 2 is 4 which is calculated by adding 2 and 2.
+
+Input : What is 2*10+5-5*2
+Output : 2*10+5-5*2 is 23 which is calculated by multiplying 2 and 10, adding 5 and 5, subtracting 5 and 2.
+
+Input : What is 10/2
+Output : 10/2 is 5 which is calculated by dividing 10 by 2.
+
+Input : Why India is a democratic Country?
+Output : Idiot,, this is not maths question, this is a history question.
+
 """
-user_input = "What is 2+2?"
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
 response = client.chat.completions.create(
     model="gpt-4",
-    messages=[{"role": "system", "content": system_prompt}, {"role": "user", "content": user_input}]
+    messages=[
+        {"role": "system", "content": system_prompt}, 
+        {"role": "user", "content": "What is the capital of India?"}
+    ]
 )
 
 print(response.choices[0].message.content)
