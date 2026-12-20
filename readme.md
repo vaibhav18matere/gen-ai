@@ -176,9 +176,9 @@ https://tiktokenizer.vercel.app/
 
 - If you generate initial tokens from AI, then there is high probability that you'll get garbage output.
 
-## Prompting
+## Prompting Types
 
-## 1. Alpaca Prompt
+### 1. Alpaca Prompt
 
 > You give "Instructions", then "Input" and receives format "Response"
 
@@ -186,7 +186,7 @@ https://tiktokenizer.vercel.app/
 Instructions - Input - Response
 ```
 
-## 2. INST Format
+### 2. INST Format
 
 **Meta LLaMA -**
 
@@ -195,18 +195,33 @@ Instructions - Input - Response
 <<SYS>> this is system response "hii!" <</SYS>?
 ```
 
-## 3. ChatML (OpenAI)
+### 3. ChatML (OpenAI)
 
 ```text
 {role: "system", content:"You are an assistant"}
 {role: "user", content: "What is LRU cache in simple words?"}
 ```
 
-## 4. Zero Short Prompting
+### 4. Zero Short Prompting
+- We directly asks questions to AI Agents
 
-## 5. Few Short Programming
+### 5. Few Short Programming
+- We give some sample inputs and outputs examples in system prompts itself.
 
-## System Prompt
+### 6. Self -Consistency Prompting
+- Generate multiple responses and selects most consistent/coomon answer.
 
-- System Prompt - is used to give an initial context like - "You are an assistance named ABC, expert in finance domain, You should not answer any questions apart from Finance"
+### System Prompt
+- is used to give an initial context like - "You are an assistance named ABC, expert in finance domain, You should not answer any questions apart from Finance".
 
+### 7. Persona-based Prompting
+- Model is instructed as if it were a particular character/profession.
+
+### 8. Role-Playing Prompting
+- Assigning model to a particular role
+
+
+## Billing of AI
+```text
+Charge = Input Tokens + Output Token
+```
